@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFace | Scanner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="face-api.min.js"></script>
+    <style>
+        .scanner-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .scanner-card {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .camera-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+            border-width: 4px;
+            transition: border-color 0.3s ease;
+        }
+
+        .camera-wrapper.status-scanning {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(219, 49, 170, 0.4);
+        }
+
+        .camera-wrapper.status-present {
+            border-color: var(--success);
+            box-shadow: 0 0 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .camera-wrapper.status-absent {
+            border-color: var(--danger);
+            box-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: -25px;
+            /* Pull it up over the video */
+            position: relative;
+            z-index: 10;
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: 0.3s;
+        }
+
+        .status-badge.status-scanning {
+            color: var(--text-main);
+        }
+
+        .status-badge.status-scanning i {
+            color: var(--primary);
+            animation: spin 2s linear infinite;
+        }
+
+        .status-badge.status-present {
+            background: rgba(40, 167, 69, 0.2);
+            border-color: var(--success);
+            color: #d4edda;
+        }
+
+        .status-badge.status-present i {
+            color: var(--success);
+        }
+
+        .status-badge.status-absent {
+            background: rgba(220, 53, 69, 0.2);
+            border-color: var(--danger);
+            color: #f8d7da;
+        }
+
+        .status-badge.status-absent i {
+            color: var(--danger);
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Unified Navigation -->
+    <nav class="navbar">
+        <a href="inde.html" class="nav-brand">
+            <i class="fa-solid fa-face-viewfinder"></i> Smart<span>Face</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="inde.html">Home</a></li>
+            <li><a href="register.html">Registration</a></li>
+            <li><a href="attendance.html" class="active">Scanner</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+
+    <main class="scanner-layout">
+        <div class="glass-panel scanner-card">
+            <h2 class="mb-2"><i class="fa-solid fa-expand text-primary"></i> Live Face Scanner</h2>
+            <p class="text-muted mb-4">Position your face clearly within the frame. The system will automatically
+                detect.</p>
+
+            <div class="camera-wrapper status-scanning" id="cameraWrapper">
+                <video id="attendanceVideo" autoplay muted playsinline style="transform: scaleX(-1);"></video>
+            </div>
+
+            <div id="attendanceBadge" class="status-badge status-scanning">
+                <i class="fa-solid fa-spinner"></i> <span id="attendanceStatusText">Initializing AI Models...</span>
+            </div>
+        </div>
+
+        <!-- Student Details Card (Hidden by Default) -->
+        <div class="glass-panel" id="scannedStudentDetails"
+            style="display: none; width: 100%; max-width: 800px; flex-direction: column; gap: 15px; margin-top: 10px; border-color: var(--success); box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);">
+            <div
+                style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+                <h3 style="margin: 0; color: var(--success);"><i class="fa-solid fa-user-check"></i> Student Recognized
+                </h3>
+                <span class="status-badge badge-present" style="margin: 0;">Present</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left;">
+                <div>
+                    <label style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">Full Name</label>
+                    <div id="detailName" style="font-size: 1.1rem; font-weight: 600; color: var(--text-main);">--</div>
+                </div>
+                <div>
+                    <label style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">Roll Number</label>
+                    <div id="detailRoll" style="font-size: 1.1rem; font-weight: 600; color: var(--text-main);">--</div>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">Department</label>
+                    <div id="detailDept" style="font-size: 1.1rem; font-weight: 600; color: var(--text-main);">--</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

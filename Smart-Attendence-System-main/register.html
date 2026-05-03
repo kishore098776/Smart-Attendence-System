@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFace | Register Student</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="face-api.min.js"></script>
+    <style>
+        .register-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .form-section,
+        .camera-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+
+        .camera-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .camera-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Unified Navigation -->
+    <nav class="navbar">
+        <a href="inde.html" class="nav-brand">
+            <i class="fa-solid fa-face-viewfinder"></i> Smart<span>Face</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="inde.html">Home</a></li>
+            <li><a href="register.html" class="active">Registration</a></li>
+            <li><a href="attendance.html">Scanner</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+
+    <main class="register-container">
+        <!-- Form Section -->
+        <div class="glass-panel form-section" id="formPanel">
+            <h2 class="mb-2"><i class="fa-solid fa-user-plus text-primary"></i> Step 1: Student Details</h2>
+            <p class="text-muted mb-2">Please enter accurate details. You won't be able to edit this once the camera
+                starts.</p>
+
+            <div class="form-group">
+                <label for="dept">1. Department / Course</label>
+                <select id="dept" class="form-control">
+                    <option value="">-- Select Department --</option>
+                    <option value="Artificial Intelligence and Data Science">Artificial Intelligence and Data Science
+                    </option>
+                    <option value="Computer Science Engineering">Computer Science Engineering</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics and Communication Engineering">Electronics and Communication Engineering
+                    </option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Electrical and Electronics Engineering">Electrical and Electronics Engineering
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fullName">2. Full Name</label>
+                <input type="text" id="fullName" class="form-control" placeholder="e.g., John Doe">
+            </div>
+
+            <div class="form-group">
+                <label for="rollNo">3. Roll / ID Number</label>
+                <input type="text" id="rollNo" class="form-control" placeholder="e.g., 2024CSE001">
+            </div>
+
+            <button id="submitDetailsBtn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                Proceed to Camera <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Camera Section (Hidden initially or inactive) -->
+        <div class="glass-panel camera-section" id="cameraPanel"
+            style="opacity: 0.5; pointer-events: none; transition: 0.3s;">
+            <h2 class="mb-2"><i class="fa-solid fa-camera-retro text-primary"></i> Step 2: Face Capture</h2>
+
+            <div class="camera-wrapper" id="photoContainer">
+                <div id="cameraPlaceholder"
+                    style="position: absolute; top:0; left:0; width:100%; height:100%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); flex-direction: column;">
+                    <i class="fa-solid fa-video-slash" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                    <p>Camera Offline</p>
+                </div>
+                <!-- Video Element -->
+                <video id="videoElement" autoplay muted playsinline
+                    style="display:none; transform: scaleX(-1);"></video>
+                <!-- Canvas for capturing frame -->
+                <canvas id="canvasElement" style="display:none;"></canvas>
+                <!-- Preview Image -->
+                <img id="previewImage" style="display:none; transform: scaleX(-1);">
+            </div>
+
+            <div class="camera-controls">
+                <button id="captureBtn" class="btn btn-primary" style="display:none;">
+                    <i class="fa-solid fa-camera"></i> Capture Face
+                </button>
+                <button id="retakeBtn" class="btn btn-outline" style="display:none;">
+                    <i class="fa-solid fa-rotate-right"></i> Retake
+                </button>
+                <button id="registerBtn" class="btn btn-success" style="display:none;">
+                    <i class="fa-solid fa-check-double"></i> Confirm & Save
+                </button>
+            </div>
+            <div id="registerStatus" class="text-center mt-2" style="font-size: 0.9rem; color: var(--text-muted);">
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFace | Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-layout {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card i.fa-lock {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Unified Navigation -->
+    <nav class="navbar">
+        <a href="inde.html" class="nav-brand">
+            <i class="fa-solid fa-face-viewfinder"></i> Smart<span>Face</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="inde.html">Home</a></li>
+            <li><a href="register.html">Registration</a></li>
+            <li><a href="attendance.html">Scanner</a></li>
+            <li><a href="admin.html" class="active">Admin</a></li>
+        </ul>
+    </nav>
+
+    <main class="login-layout">
+        <div class="glass-panel login-card">
+            <i class="fa-solid fa-lock"></i>
+            <h2 class="mb-4">Admin Access</h2>
+
+            <div class="form-group">
+                <label for="adminUser"><i class="fa-solid fa-user"></i> Username</label>
+                <input type="text" id="adminUser" class="form-control" placeholder="Enter username">
+            </div>
+
+            <div class="form-group">
+                <label for="adminPass"><i class="fa-solid fa-key"></i> Password</label>
+                <input type="password" id="adminPass" class="form-control" placeholder="Enter password">
+            </div>
+
+            <button id="adminLoginBtn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                Secure Login <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </button>
+            <div id="loginError" style="color: var(--danger); margin-top: 15px; display: none; font-size: 0.9rem;">
+                <i class="fa-solid fa-triangle-exclamation"></i> Invalid username or password!
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
